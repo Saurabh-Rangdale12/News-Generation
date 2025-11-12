@@ -1,0 +1,34 @@
+# Create Artifact Registry repo if not yet created
+gcloud artifacts repositories create news-agent-repo \
+  --repository-format=docker \
+  --location=us-central1 \
+  --description="Repo for News Agent app"
+
+# Build container image
+gcloud builds submit --tag us-central1-docker.pkg.dev/sadproject2025/news-agent-repo/news-agent:v1
+
+
+gcloud run deploy news-agent \
+  --image us-central1-docker.pkg.dev/sadproject2025/news-agent-repo/news-agent:v1 \
+  --platform managed \
+  --region us-central1
+
+
+gcloud run services update news-agent \
+  --update-env-vars GOOGLE_CLOUD_PROJECT=sadproject2025,GOOGLE_CLOUD_LOCATION=us-central1,GEMINI_MODEL=gemini-2.5-flash,REDDIT_CLIENT_ID=Ckxakc616j75mAWrqyLzOA,REDDIT_CLIENT_SECRET=C3eyFEik3vwpTXhXwZkbjRQzJYyHAg
+
+
+
+gcloud builds submit --tag us-central1-docker.pkg.dev/sadproject2025/news-agent-repo/news-agent:v1
+gcloud run deploy news-agent \
+  --image us-central1-docker.pkg.dev/sadproject2025/news-agent-repo/news-agent:v1 \
+  --platform managed \
+  --region us-central1 \
+  --update-env-vars \
+GOOGLE_CLOUD_PROJECT=sadproject2025,GOOGLE_CLOUD_LOCATION=us-central1,GEMINI_MODEL=gemini-2.5-flash,REDDIT_CLIENT_ID=Ckxakc616j75mAWrqyLzOA,REDDIT_CLIENT_SECRET=C3eyFEik3vwpTXhXwZkbjRQzJYyHAg
+
+
+
+gcloud run deploy news-agent \
+  --set-env-vars GOOGLE_CLOUD_PROJECT=<project-id>,GOOGLE_CLOUD_LOCATION=us-central1,GEMINI_MODEL=gemini-1.5-flash \
+  --service-account=<your-service-account>

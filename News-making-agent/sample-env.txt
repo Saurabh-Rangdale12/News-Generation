@@ -1,0 +1,13 @@
+# Your Google Cloud Project ID
+GOOGLE_CLOUD_PROJECT="sadproject2025"
+
+# The Google Cloud region where you want to run the models (e.g., us-central1)
+GOOGLE_CLOUD_LOCATION="us-central1"
+
+# The Gemini model you want to use
+GEMINI_MODEL="gemini-2.5-flash"
+
+GOOGLE_GENAI_USE_VERTEXAI=TRUE
+
+REDDIT_CLIENT_ID="CWrqyLzOA"
+REDDIT_CLIENT_SECRET="C3eyFEik3vg"
